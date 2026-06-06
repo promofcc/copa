@@ -1,0 +1,130 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-noir: var(--noir);
+  --color-noir-elevated: var(--noir-elevated);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --shadow-card: var(--shadow-card);
+  --shadow-glow: var(--shadow-glow);
+  --gradient-gold: var(--gradient-gold);
+}
+
+:root {
+  --radius: 0.25rem;
+
+  --font-display: "Archivo Black", system-ui, sans-serif;
+  --font-sans: "Hind", "Inter", system-ui, sans-serif;
+
+  /* Noir & Gold */
+  --noir: oklch(0.16 0 0);              /* #0d0d0d */
+  --noir-elevated: oklch(0.22 0 0);     /* #1a1a1a */
+  --gold: oklch(0.74 0.12 80);          /* #c9a84c */
+  --gold-light: oklch(0.86 0.1 88);     /* #f0d78c */
+
+  --background: var(--noir);
+  --foreground: oklch(0.96 0 0);
+
+  --card: var(--noir-elevated);
+  --card-foreground: oklch(0.96 0 0);
+  --popover: var(--noir-elevated);
+  --popover-foreground: oklch(0.96 0 0);
+
+  --primary: var(--gold);
+  --primary-foreground: var(--noir);
+
+  --secondary: var(--noir-elevated);
+  --secondary-foreground: oklch(0.96 0 0);
+
+  --muted: oklch(0.25 0 0);
+  --muted-foreground: oklch(0.6 0 0);
+  --accent: var(--gold);
+  --accent-foreground: var(--noir);
+
+  --destructive: oklch(0.6 0.24 27);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: var(--gold);
+
+  --gradient-gold: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+
+  --shadow-card: 0 20px 60px -30px oklch(0 0 0 / 0.8);
+  --shadow-glow: 0 0 30px oklch(0.74 0.12 80 / 0.25);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { background-color: var(--color-background); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  ::selection { background: var(--gold); color: var(--noir); }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .text-gold { color: var(--gold); }
+  .text-gold-light { color: var(--gold-light); }
+  .bg-gold { background-color: var(--gold); }
+  .bg-noir { background-color: var(--noir); }
+  .bg-noir-elevated { background-color: var(--noir-elevated); }
+  .border-gold { border-color: var(--gold); }
+  .bg-gradient-gold {
+    background-image: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  }
+  .text-gradient-gold {
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
